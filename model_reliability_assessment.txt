@@ -1,0 +1,117 @@
+UPI FRAUD DETECTION — MODEL RELIABILITY ASSESSMENT
+
+1.  PURPOSE This document records the evaluation and reliability
+    considerations for the UPI Fraud Detection project. The model was
+    trained and tested using a synthetically generated UPI transaction
+    dataset. This is an educational portfolio project, not a certified
+    banking system.
+
+2.  DATASET OVERVIEW
+
+-   Total transactions: 10,000
+-   Fraudulent transactions: 555
+-   Legitimate transactions: 9,445
+-   Fraud prevalence: approximately 5.55%
+-   Dataset period: 1 July 2026 to 30 September 2026
+-   Data type: Synthetic, generated using predefined transaction and
+    fraud patterns.
+
+Fraud scenarios include unusually high amounts, transaction bursts,
+repeated receivers, unusual transaction hours, device/location changes,
+possible account takeover, and collect-request scams.
+
+3.  CHRONOLOGICAL EVALUATION SPLIT
+
+Set Transactions Fraud cases Fraud rate Training 7,000 376 5.37%
+Validation 1,500 93 6.20% Testing 1,500 86 5.73%
+
+The data was sorted by time and divided into consecutive sets. This
+tests whether a model trained on earlier transactions can perform on
+later ones.
+
+4.  MODEL AND DECISION THRESHOLD The selected model was XGBoost. The
+    selected decision threshold was approximately 0.87. Transactions at
+    or above this predicted fraud probability are classified as
+    potentially fraudulent; lower scores are classified as likely
+    legitimate. This threshold is specific to this synthetic project.
+
+5.  FINAL CHRONOLOGICAL TEST RESULTS
+
+Metric Result Accuracy 99.80% Precision 100.00% Recall 96.51% F1-score
+98.22% ROC-AUC 1.0000 PR-AUC 1.0000
+
+Confusion matrix:
+
+                         Predicted Legitimate    Predicted Fraud
+
+Actual Legitimate 1,414 0 Actual Fraud 3 83
+
+The model correctly classified 1,414 legitimate transactions and
+detected 83 of 86 fraudulent transactions. It missed 3 fraud cases and
+produced no false positives on this test set.
+
+These results apply only to the synthetic test set and do not establish
+expected performance on real-world UPI transactions.
+
+6.  SYNTHETIC-DATA BIAS AND SHORTCUT RISK The generator deliberately
+    creates fraud examples using identifiable patterns. The model may
+    therefore learn generator-specific rules rather than general fraud
+    behaviour.
+
+Features associated with the generated patterns include: -
+is_new_receiver - amount_to_avg_ratio - upi_channel -
+same_receiver_txns_24h - txns_last_1h - is_new_device - is_night_txn -
+location_changed
+
+Some merchant categories and transaction types, including certain Gift
+Cards, Online Gaming, and Collect Request examples, may be
+disproportionately associated with fraud in the generator. This can make
+the classification task easier than real-world fraud detection.
+
+7.  LIMITATIONS
+
+-   The dataset is synthetic and contains no verified real banking
+    transactions.
+-   Fraud patterns were predefined by the data generator.
+-   Training and test data share the same synthetic generation process.
+-   Feature relationships may be cleaner than those in real payment
+    systems.
+-   Some engineered features require historical information that may not
+    be available immediately for every real transaction.
+-   Fraud strategies change over time, potentially reducing model
+    performance.
+-   The model has not been validated or certified for production banking
+    use.
+
+8.  RELIABILITY RECOMMENDATIONS Before real-world use:
+
+9.  Evaluate on representative, appropriately governed real transaction
+    data.
+
+10. Test across different time periods, users, devices, locations,
+    banks, and transaction types.
+
+11. Check for data leakage and generator-specific shortcuts.
+
+12. Assess probability calibration.
+
+13. Select thresholds based on the costs of missed fraud and false
+    alarms.
+
+14. Monitor feature distributions, fraud prevalence, and model
+    performance.
+
+15. Apply human review and appropriate privacy, security, compliance,
+    and governance controls.
+
+16. CONCLUSION The XGBoost model achieved strong results on this
+    chronological synthetic test set, detecting 83 of 86 fraud cases at
+    the selected threshold, with three missed cases and no false
+    positives.
+
+However, these results demonstrate performance only on this project’s
+synthetic data. They do not prove real-world UPI fraud detection
+effectiveness. The project should be presented as an educational proof
+of concept, not used to make actual banking or payment decisions.
+
+END OF ASSESSMENT
